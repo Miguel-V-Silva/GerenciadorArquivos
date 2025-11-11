@@ -37,10 +37,7 @@ public class ChooseFileFrame extends JFrame {
 		JFileChooser fileChooser = new JFileChooser();
 		btnEnterFile.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-				
-				
 				int resultado = fileChooser.showOpenDialog(null);
-
 				
 				lblArquivo.setBounds(163, 217, 205, 22);
 				contentPane.add(lblArquivo);
