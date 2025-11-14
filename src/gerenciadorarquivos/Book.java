@@ -1,6 +1,7 @@
 package gerenciadorarquivos;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -40,5 +41,30 @@ public class Book extends Archive{
 		metadata[3] = info.getAuthor();
 		
 		return metadata;
+	}
+	
+	@Override
+	public void saveTpoo() throws IOException {
+		String appData = System.getenv("LOCALAPPDATA");
+	    File folder = new File(appData, "GerenciadorArquivos");
+	    folder.mkdirs();
+
+	    File file = new File(folder, toTpooFile(this.getFile().getName()) + ".tpoo");
+
+	    try (FileWriter fw = new FileWriter(file)) {
+	        String linha = String.join(";",
+	                "BOOK",
+	                this.getTitle(),
+	                this.getCategory(),
+	                String.valueOf(this.getDuration()),
+	                this.getAuthor(),
+	                this.getFile().getAbsolutePath(),
+	                String.valueOf(this.getSize())
+	        );
+
+	        fw.write(linha);
+	        
+	    }
+		
 	}
 }

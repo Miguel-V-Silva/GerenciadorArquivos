@@ -3,20 +3,21 @@ package gerenciadorarquivos;
 import java.awt.Button;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
-public class ChooseFileFrame extends JFrame {
+public class ChooseFileFrame extends JDialog {
 	//public ChooseFileFrame() {
 	//}
 
@@ -30,12 +31,12 @@ public class ChooseFileFrame extends JFrame {
 	private Archive sendArchive;
 	private File arquivo;
 	private ErrorFrame errorFileIncompatible = new ErrorFrame("Arquivo Inválido");
-	private boolean send = false;
 
-	public ChooseFileFrame() {	
-		setVisible(true);
+	public ChooseFileFrame(JFrame parent) {	
+		super(parent, true);
+
 		
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
 		setBounds(100, 100, 574, 444);
 		contentPane = new JPanel();
 		
@@ -61,7 +62,8 @@ public class ChooseFileFrame extends JFrame {
 								textCategory.getText(),
 								textCreator.getText()
 								);
-						send = true;
+						dispose();
+						
 					}
 				} catch (NumberFormatException e1) {
 					// TODO Auto-generated catch block
@@ -127,6 +129,12 @@ public class ChooseFileFrame extends JFrame {
 		panel.add(lblCreator);
 		
 		textCreator = new JTextField();
+		textCreator.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				btnConfirmEnterFile.setEnabled(activeButtonConfirm(textTitle, textDuration, textCategory, textCreator));
+			}
+		});
 		textCreator.setBounds(10, 170, 389, 20);
 		panel.add(textCreator);
 		textCreator.setColumns(10);
@@ -181,6 +189,10 @@ public class ChooseFileFrame extends JFrame {
 		JButton btnGetMetadata = new JButton("Baixar Metadados");
 		btnGetMetadata.setBounds(115, 200, 159, 23);
 		panel.add(btnGetMetadata);
+		
+		JLabel lblTitle = new JLabel("Titulo");
+		lblTitle.setBounds(10, 11, 46, 14);
+		panel.add(lblTitle);
 		btnGetMetadata.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
@@ -212,6 +224,8 @@ public class ChooseFileFrame extends JFrame {
 		});
 		cancelFileEnter.setBounds(400, 342, 139, 49);
 		contentPane.add(cancelFileEnter);
+		
+		setVisible(true);
 		
 	}
 	
@@ -252,9 +266,6 @@ public class ChooseFileFrame extends JFrame {
 	}
 
 	public Archive getChooseFile() {
-		if(send) {
-			return sendArchive;
-		}
-		return null;
+		return sendArchive;
 	}
 }

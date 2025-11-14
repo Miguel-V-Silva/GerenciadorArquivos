@@ -6,7 +6,7 @@ import java.io.IOException;
 public abstract class Archive {
 
 	private File file;
-	protected int space;
+	protected int size;
 	protected String title;
 	protected int duration;
 	protected String category;
@@ -14,9 +14,9 @@ public abstract class Archive {
 	public Archive() {
 	}
 	
-	public Archive(File file, int space, String title, int duration, String category) {
+	public Archive(File file, int size, String title, int duration, String category) {
 		this.file = file;
-		this.space = space;
+		this.size = size;
 		this.title = title;
 		this.duration = duration;
 		this.category = category;
@@ -56,8 +56,24 @@ public abstract class Archive {
 		this.category = category;
 	}
 	
+	public int getSize() {
+		return size;
+	}
+
+	public void setSize(int size) {
+		this.size = size;
+	}
+
 	public abstract String[] getMetaInfo(File archive) throws IOException;
 	
+	public abstract void saveTpoo() throws IOException;
 	
+	public String toTpooFile(String original) {
+	    int index = original.lastIndexOf('.');
+	    if (index > 0) {
+	        original = original.substring(0, index);
+	    }
+	    return original + ".tpoo";
+	}
 	
 }
