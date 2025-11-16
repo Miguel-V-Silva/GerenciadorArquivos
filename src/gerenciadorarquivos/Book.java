@@ -14,6 +14,11 @@ public class Book extends Archive{
 		super();
 	}
 	
+	public Book(File file, int space, String title, int duration, String category,File axFile, String author ) {
+		super(file, space, title, duration, category, axFile);
+		this.author = author;
+	}
+	
 	public Book(File file, int space, String title, int duration, String category, String author) {
 		super(file, space, title, duration, category);
 		this.author = author;
@@ -30,41 +35,32 @@ public class Book extends Archive{
 	}
 	
 	@Override
-	public String[] getMetaInfo(File archive) throws IOException {
-		String[] metadata = new String[4];
-		PDDocument file = PDDocument.load(archive);
-		PDDocumentInformation info = file.getDocumentInformation();
-		
-		metadata[0] = info.getTitle();
-		metadata[1] = String.valueOf(file.getNumberOfPages());
-		metadata[2] = info.getSubject();
-		metadata[3] = info.getAuthor();
-		
-		return metadata;
+	public String getCreator() {
+		return getAuthor();
 	}
 	
 	@Override
-	public void saveTpoo() throws IOException {
-		String appData = System.getenv("LOCALAPPDATA");
-	    File folder = new File(appData, "GerenciadorArquivos");
-	    folder.mkdirs();
-
-	    File file = new File(folder, toTpooFile(this.getFile().getName()) + ".tpoo");
-
-	    try (FileWriter fw = new FileWriter(file)) {
-	        String linha = String.join(";",
-	                "BOOK",
-	                this.getTitle(),
-	                this.getCategory(),
-	                String.valueOf(this.getDuration()),
-	                this.getAuthor(),
-	                this.getFile().getAbsolutePath(),
-	                String.valueOf(this.getSize())
-	        );
-
-	        fw.write(linha);
-	        
-	    }
+	public void setCreator(String creator) {
+		setAuthor(creator);
+	}
+	
+	@Override
+	public String[] getMetaInfo(File archive) throws IOException {
+		String[] metadata = new String[4];
+		try (PDDocument file = PDDocument.load(archive)) {
+			PDDocumentInformation info = file.getDocumentInformation();
+			
+			metadata[0] = info.getTitle();
+			metadata[1] = String.valueOf(file.getNumberOfPages());
+			metadata[2] = info.getSubject();
+			metadata[3] = info.getAuthor();
+			
+			return metadata;
+		}
 		
 	}
+	
+	
+	
+	
 }

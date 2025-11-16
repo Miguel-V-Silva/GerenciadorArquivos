@@ -66,10 +66,10 @@ public class ChooseFileFrame extends JDialog {
 						
 					}
 				} catch (NumberFormatException e1) {
-					// TODO Auto-generated catch block
+					
 					e1.printStackTrace();
 				} catch (FileNotFoundException e1) {
-					// TODO Auto-generated catch block
+					
 					e1.printStackTrace();
 				}
 			}
@@ -153,7 +153,6 @@ public class ChooseFileFrame extends JDialog {
 				
 				if (resultado == JFileChooser.APPROVE_OPTION) {
 				    arquivo = fileChooser.getSelectedFile();
-				    
 				    try {
 						if(fileVerificator(arquivo, errorFileIncompatible) != TypeFile.NOT_AVALIBLE) {
 							lblArquivo.setText(arquivo.getName());
@@ -175,7 +174,7 @@ public class ChooseFileFrame extends JDialog {
 							lblArquivo.setText("Tipo de Arquivo inválido");
 						}
 					} catch (FileNotFoundException e1) {
-						// TODO Auto-generated catch block
+						
 						e1.printStackTrace();
 					}
 				} else {
@@ -193,6 +192,7 @@ public class ChooseFileFrame extends JDialog {
 		JLabel lblTitle = new JLabel("Titulo");
 		lblTitle.setBounds(10, 11, 46, 14);
 		panel.add(lblTitle);
+		
 		btnGetMetadata.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
@@ -206,7 +206,7 @@ public class ChooseFileFrame extends JDialog {
 						
 					}
 				} catch (IOException e1) {
-					// TODO Auto-generated catch block
+					
 					e1.printStackTrace();
 				}
 			}
@@ -229,20 +229,35 @@ public class ChooseFileFrame extends JDialog {
 		
 	}
 	
-	public static TypeFile fileVerificator(File archive, ErrorFrame errorFrame) throws FileNotFoundException{
+	
+
+	public static boolean activeButtonConfirm(JTextField t1, JTextField t2, JTextField t3, JTextField t4) {
+		if(!t1.getText().trim().isBlank() && !t2.getText().trim().isBlank() && !t3.getText().isBlank() && !t4.getText().isBlank()) {
+			return true;
+		}else {
+			return false;
+		}
+	}
+
+	public Archive getChooseFile() throws IOException {
+		sendArchive.saveTpoo();
+		return sendArchive;
+	}
+	
+	public static TypeFile fileVerificator(File file, ErrorFrame errorFrame) throws FileNotFoundException{
 		try {
 			
-			if(archive.isFile()) {
+			if(file.isFile()) {
 				
-				if(archive.getName().toLowerCase().endsWith(".pdf") || archive.getName().toLowerCase().endsWith(".epub")) {
+				if(file.getName().toLowerCase().endsWith(".pdf") || file.getName().toLowerCase().endsWith(".epub")) {
 					return TypeFile.BOOK;
 				}
 				
-				if(archive.getName().toLowerCase().endsWith(".mp4") || archive.getName().toLowerCase().endsWith(".mkv")) {
+				if(file.getName().toLowerCase().endsWith(".mp4") || file.getName().toLowerCase().endsWith(".mkv")) {
 					return TypeFile.MOVIE;
 				}
 				
-				if(archive.getName().toLowerCase().endsWith(".mp3")) {
+				if(file.getName().toLowerCase().endsWith(".mp3")) {
 					return TypeFile.SONG;
 				}
 				
@@ -255,17 +270,5 @@ public class ChooseFileFrame extends JDialog {
 			errorFrame.setMenssage("Erro: "+e.getLocalizedMessage());
 			return TypeFile.NOT_AVALIBLE;
 		}
-	}
-
-	public static boolean activeButtonConfirm(JTextField t1, JTextField t2, JTextField t3, JTextField t4) {
-		if(!t1.getText().trim().isBlank() && !t2.getText().trim().isBlank() && !t3.getText().isBlank() && !t4.getText().isBlank()) {
-			return true;
-		}else {
-			return false;
-		}
-	}
-
-	public Archive getChooseFile() {
-		return sendArchive;
 	}
 }
