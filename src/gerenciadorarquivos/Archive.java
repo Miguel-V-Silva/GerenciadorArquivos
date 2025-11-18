@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
 
 public abstract class Archive {
 
@@ -152,12 +153,21 @@ public abstract class Archive {
 		return linha;
 	}
 
-	public boolean verificExistFile(File file) {
+	public boolean verificExistFile(File file) throws IOException {
 		File folder = new File("C:\\Users\\Miguel\\AppData\\Local\\GerenciadorArquivos");
 		File[] files = folder.listFiles((directory, nameArchive) -> nameArchive.endsWith(".tpoo"));
 		
 		for(File arc : files) {
 			if(arc.getPath().equals(file.getPath())) {
+				String line = Files.readString(arc.toPath());
+				String[] atributes = line.split(";");
+				
+				if(!atributes[3].equals(file.getAbsolutePath())) {
+					arc.delete();
+					System.out.println("deletado: "+atributes[3]);
+					return false;
+				}
+				
 				return true;
 			}
 		}

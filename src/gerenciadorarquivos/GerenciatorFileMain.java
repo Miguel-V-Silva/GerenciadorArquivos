@@ -13,12 +13,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
 public class GerenciatorFileMain extends JFrame {
@@ -47,7 +47,9 @@ public class GerenciatorFileMain extends JFrame {
 		topPainel.add(btnAdiction);
 		
 		JPanel listPainel = new JPanel();
-		contentPane.add(listPainel, BorderLayout.CENTER);
+		JScrollPane scroll = new JScrollPane(listPainel);
+		scroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		contentPane.add(scroll, BorderLayout.CENTER);
 		listPainel.setLayout(new BoxLayout(listPainel, BoxLayout.Y_AXIS));
 		refreshList(listPainel);
 		btnAdiction.addActionListener(new ActionListener() {
@@ -80,7 +82,6 @@ public class GerenciatorFileMain extends JFrame {
 				} catch (FileNotFoundException e1) {
 					e1.printStackTrace();
 				} catch (IOException e1) {
-					// TODO Auto-generated catch block
 					e1.printStackTrace();
 				}
 			}

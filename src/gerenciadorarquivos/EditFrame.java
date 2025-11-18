@@ -11,6 +11,7 @@ import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -30,6 +31,7 @@ public class EditFrame extends JDialog {
     private JTextField textEditTitle;
     private JLabel lblEditName;
     private JTextField textEditName;
+    private JButton btnMoveFile;
 
     public EditFrame(Archive archive, List<Archive> list, JFrame parent) throws FileNotFoundException {
         super(parent, true);
@@ -70,18 +72,47 @@ public class EditFrame extends JDialog {
                             System.out.println("Arquivo Não Conseguiu ser Renomeado");
                         }
 
-                        File renameFile = new File(archive.getFile().getParent(), textEditName.getText() + ".pdf");
+                        File renameFile = new File(archive.getFile().getParent(), textEditName.getText() + getExtension(archive.getFile()));
                         archive.getFile().renameTo(renameFile);
                         archive.setFile(renameFile);
 
                         File renameAuxiliarFile = new File(archive.getAuxiliarFile().getParent(), textEditName.getText() + ".tpoo");
                         archive.getAuxiliarFile().renameTo(renameAuxiliarFile);
                         archive.setAuxiliarFile(renameAuxiliarFile);
+                        System.out.println(archive.getFile().getAbsolutePath());
 
                         dispose();
                     }
                 });
                 actionsArchive.add(btnConfirmEdit, BorderLayout.WEST);
+            }
+            {
+            	btnMoveFile = new JButton("Mover");
+            	btnMoveFile.addActionListener(new ActionListener() {
+            		public void actionPerformed(ActionEvent e) {
+            			JFileChooser chooser = new JFileChooser();
+            			chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+
+            			int result = chooser.showOpenDialog(null);
+
+            			if (result == JFileChooser.APPROVE_OPTION) {
+            			    File selectFolder = chooser.getSelectedFile();
+            			    File newPathFile = new File(selectFolder.getAbsolutePath() +"\\"+ archive.getFile().getName());
+            			    archive.getFile().renameTo(newPathFile);
+            			    archive.setFile(newPathFile);
+            			}
+            			
+            			try (FileWriter writer = new FileWriter(archive.getAuxiliarFile(), false)) {
+                            writer.write(archive.writeTpoo());
+                            ErrorFrame ef = new ErrorFrame("Arquivo movido");
+                        } catch (IOException e2) {
+                            System.out.println("Arquivo Não Conseguiu ser Renomeado");
+                        }
+            			
+            		
+            		}
+            	});
+            	actionsArchive.add(btnMoveFile, BorderLayout.CENTER);
             }
         }
 
@@ -199,5 +230,12 @@ public class EditFrame extends JDialog {
         }
 
         setVisible(true);
+    }
+    
+    private String getExtension(File file) {
+        String name = file.getName();
+        int dot = name.lastIndexOf(".");
+        if (dot == -1) return "";
+        return name.substring(dot);
     }
 }
