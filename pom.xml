@@ -30,6 +30,12 @@
         <version>2.0.30</version>
     </dependency>
     
+    <dependency>
+    	<groupId>net.jthink</groupId>
+    	<artifactId>jaudiotagger</artifactId>
+    	<version>3.0.1</version>
+	</dependency>
+    
 	<dependency>
     	<groupId>nl.siegmann.epublib</groupId>
    	 	<artifactId>epublib-core</artifactId>
@@ -41,6 +47,18 @@
         <artifactId>mp3agic</artifactId>
         <version>0.9.1</version>
     </dependency>
+    
+	<dependency>
+    	<groupId>org.mp4parser</groupId>
+    	<artifactId>isoparser</artifactId>
+    	<version>1.9.27</version>
+  	</dependency>
+	
+	<dependency>
+    	<groupId>com.abercap</groupId>
+    	<artifactId>mediainfo-java-api</artifactId>
+    	<version>1.0.0.RELEASE</version>
+	</dependency>
 </dependencies>
 
 

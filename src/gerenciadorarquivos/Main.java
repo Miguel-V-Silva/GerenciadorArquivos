@@ -2,6 +2,8 @@ package gerenciadorarquivos;
 
 import java.awt.EventQueue;
 
+import gerenciadorarquivos.view.GerenciatorFileMain;
+
 public class Main {
 
 	public static void main(String[] args) {
@@ -14,8 +16,5 @@ public class Main {
 				}
 			}
 		});
-		
-		
-	}
-	
+	}	
 }
