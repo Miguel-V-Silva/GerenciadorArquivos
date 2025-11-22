@@ -297,7 +297,10 @@ public abstract class Archive {
 	 * @throws IOException Caso a leitura falhe.
 	 */
 	public boolean verificExistFile(File file) throws IOException {
-		File folder = new File("C:\\Users\\Miguel\\AppData\\Local\\GerenciadorArquivos");
+		String baseDir = System.getProperty("user.home") + File.separator + "AppData" +
+                File.separator + "Local" + File.separator + "GerenciadorArquivos";
+
+        File folder = new File(baseDir);
 		File[] files = folder.listFiles((directory, nameArchive) -> nameArchive.endsWith(".tpoo"));
 		
 		for(File arc : files) {
