@@ -346,7 +346,7 @@ public class ChooseFileFrame extends JDialog {
      * @return true se todos os campos não estão vazios
      * @return false se pelo menos um dos campos forem vazieis
      */
-    public static boolean activeButtonConfirm(JTextField t1, JTextField t2, JTextField t3, JTextField t4) {
+    private static boolean activeButtonConfirm(JTextField t1, JTextField t2, JTextField t3, JTextField t4) {
         return !t1.getText().trim().isBlank() && !t2.getText().trim().isBlank() && !t3.getText().trim().isBlank() && !t4.getText().trim().isBlank();
     }
 
@@ -359,7 +359,7 @@ public class ChooseFileFrame extends JDialog {
      * @return tipo do arquivo detectado
      * @throws FileNotFoundException se o arquivo não existir
      */
-    public static TypeFile fileVerificator(File file, ErrorFrame errorFrame) throws FileNotFoundException {
+    private static TypeFile fileVerificator(File file, ErrorFrame errorFrame) throws FileNotFoundException {
         try {
             if (file.isFile()) {
 
